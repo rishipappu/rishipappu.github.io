@@ -1,0 +1,317 @@
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #0b1411;
+  --green: #18c976;
+  --ink: #ffffff;
+  --text: #cbd8d1;
+  --line: #2b3f37;
+  --column: 860px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 450 17px/28px 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--green);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+svg {
+  flex: none;
+}
+
+.out,
+.corner,
+.chevron {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page layout: one column, then a label column and a content column from 1000px. */
+.section {
+  padding: 72px 28px;
+}
+
+.ruled {
+  border-top: 1px solid var(--line);
+}
+
+.page-header {
+  padding-bottom: 96px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Header */
+.hello {
+  margin-top: 64px;
+}
+
+.now {
+  margin-top: 28px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-top: 20px;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.nav a:hover {
+  color: var(--green);
+}
+
+.home {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Projects */
+.projects {
+  gap: 64px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 4;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.project-description {
+  margin-top: 6px;
+}
+
+.project-details {
+  margin-top: 10px;
+}
+
+.tag {
+  color: var(--green);
+}
+
+.out {
+  margin-left: 5px;
+  stroke: var(--green);
+  stroke-width: 2.6;
+}
+
+/* Experience */
+.jobs {
+  gap: 22px;
+}
+
+.job {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+}
+
+summary.job {
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.job-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-role {
+  display: flex;
+  gap: 8px;
+}
+
+.job-when {
+  white-space: nowrap;
+}
+
+.chevron-space {
+  width: 10px;
+}
+
+details[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.points {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 22px 4px 18px;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.points li::before {
+  content: '›' / '';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+
+@media (min-width: 1000px) {
+  .section {
+    padding: 88px 64px;
+  }
+
+  .page-header {
+    padding-bottom: 96px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--column));
+    gap: 0 48px;
+    max-width: none;
+  }
+
+  .section-title {
+    position: sticky;
+    top: 40px;
+  }
+
+  .intro {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nav {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+  }
+
+  .nav a {
+    min-height: 36px;
+    margin-top: -4px;
+  }
+
+  .project {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (hover: hover) {
+  .list:hover .item:not(:hover) {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .item {
+    transition: opacity 0.2s;
+  }
+
+  .chevron {
+    transition: transform 0.2s;
+  }
+}

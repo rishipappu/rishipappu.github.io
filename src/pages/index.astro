@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import SocialLink from '../components/SocialLink.astro';
+import ProjectItem from '../components/ProjectItem.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import { projects } from '../data/projects';
+import { experience } from '../data/experience';
+---
+
+<Base
+  title="Rishi Pappu | Full-stack developer"
+  description="Rishi Pappu is a full-stack developer focused on AI, studying Math-Computer Science at UC San Diego. Open to AI projects and jobs."
+>
+  <header class="section page-header">
+    <div class="columns">
+      <div class="intro">
+        <h1>Rishi Pappu</h1>
+        <p>Full-stack developer</p>
+        <p>Math-Computer Science, UC San Diego</p>
+        <p class="hello">
+          <strong>Hi! I'm Rishi, a full-stack developer focused on AI.</strong> Open to AI projects and jobs.
+        </p>
+        <p class="now">
+          Right now I’m building Fermat, a desktop app for reading and doing math with an AI assistant. I also work on
+          digital infrastructure for a 501(c)(3) non-profit.
+        </p>
+        <div class="socials">
+          <SocialLink name="GitHub" href="https://github.com/rishipappu" />
+          <SocialLink name="LinkedIn" href="https://linkedin.com/in/rishi-pappu" />
+        </div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <Section id="projects" title="Projects">
+      <ul class="list projects">
+        {projects.map((project, index) => <ProjectItem project={project} eager={index === 0} />)}
+      </ul>
+    </Section>
+    <Section id="experience" title="Experience">
+      <ul class="list jobs">
+        {experience.map((entry) => <ExperienceItem entry={entry} />)}
+      </ul>
+    </Section>
+  </main>
+</Base>
