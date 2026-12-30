@@ -1,0 +1,41 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import type { Experience } from '../data/experience';
+
+interface Props {
+  entry: Experience;
+}
+const { title, role, when, points, link } = Astro.props.entry;
+const Row = points ? 'summary' : 'div';
+const Wrapper = points ? 'details' : 'div';
+---
+
+<li class="item">
+  <Wrapper {...points ? { open: true } : {}}>
+    <Row class="job">
+      <div class="job-main">
+        <h3>{title}</h3>
+        <div class="job-role">
+          <svg class="corner" aria-hidden="true" width="10" height="28" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"></path><path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg>
+          <span>{role}</span>
+        </div>
+      </div>
+      <span class="job-when">{when}</span>
+      {
+        points ? (
+          <svg class="chevron" aria-hidden="true" width="10" height="28" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+        ) : (
+          <span class="chevron-space"></span>
+        )
+      }
+    </Row>
+    {
+      points && (
+        <ul class="points">
+          {points.map((point) => <li>{point}</li>)}
+          {link && <li><ExternalLink href={link.href}>{link.label}</ExternalLink></li>}
+        </ul>
+      )
+    }
+  </Wrapper>
+</li>
