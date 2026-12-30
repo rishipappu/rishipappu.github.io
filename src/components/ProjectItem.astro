@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const { title, href, image, alt, position = 'top', description, tag, details } = project;
+const widths = [360, 720, 1080, 1440].filter((width) => width < image.width).concat(Math.min(image.width, 1720));
+---
+
+<li class="item project">
+  <Image
+    src={image}
+    alt={alt}
+    widths={widths}
+    sizes="(min-width: 1000px) 360px, (min-width: 916px) 860px, calc(100vw - 56px)"
+    quality={85}
+    loading={eager ? 'eager' : 'lazy'}
+    style={`object-position: ${position}`}
+  />
+  <div>
+    <h3>{href ? <ExternalLink href={href}>{title}</ExternalLink> : title}</h3>
+    <p class="project-description">{description}</p>
+    <p class="project-details"><span class="tag">#{tag}</span> {details}</p>
+  </div>
+</li>
