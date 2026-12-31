@@ -41,7 +41,7 @@ export const projects: Project[] = [
     title: 'Moxie',
     href: 'https://rishipappu.github.io/moxie/',
     image: moxie,
-    alt: 'A pixel sprite of the Pokémon Scrafty on yellow',
+    alt: 'The Moxie wordmark beside a pixel sprite of the Pokémon Scrafty, on yellow',
     description:
       'Reads a Pokémon GBA ROM on your own device and turns it into a Pokédex, region map, walkthrough, boss guide, and damage calculator. Games are never uploaded.',
     tag: 'CrossPlatform',
